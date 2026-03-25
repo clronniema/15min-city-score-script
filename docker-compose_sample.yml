@@ -1,0 +1,20 @@
+services:
+  city-score:
+    build: .
+    deploy:
+      resources:
+        limits:
+          memory: 14g
+        reservations:
+          memory: 8g
+    volumes:
+      # Input: your GeoJSON boundary file(s)
+      - <YOUR_INPUT_FOLDER>:/data/input:ro
+      # Output: results land here on your Mac
+      - <YOUR_OUTPUT_FOLDER>:/data/output
+    environment:
+      - INPUT_FILE=/data/input/<YOUR_INPUT_FILE>.geojson
+      - OUTPUT_DIR=/data/output
+      - H3_LEVEL=9
+      - WALK_SPEED=4.5
+      - MODE=0

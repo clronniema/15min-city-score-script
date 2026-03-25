@@ -1,0 +1,9 @@
+numpy
+pandas
+geopandas
+matplotlib
+shapely
+networkx
+osmnx==1.7.0
+tobler
+h3
